@@ -116,10 +116,10 @@ nav a {
   text-decoration: none;
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-EN);
-  font-size: var(--size-M, 1rem);
+  font-size: var(--size-M);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-M, 2rem);
+  line-height: var(--line-height-M);
 }
 
 .logo {
@@ -138,20 +138,20 @@ main {
 .title-h1 {
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-EN, Montserrat, sans-serif);
-  font-size: var(--size-Heading-1, 3rem);
+  font-size: var(--size-Heading-1);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-XXL, 4.25rem);
+  line-height: var(--line-height-XXL);
   letter-spacing: 0.15rem;
 }
 
 .title-h2 {
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-EN, Montserrat, sans-serif);
-  font-size: var(--size-Heading-2, 2.25rem);
+  font-size: var(--size-Heading-2);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-XL, 3.25rem);
+  line-height: var(--line-height-XL);
   letter-spacing: 0.225rem;
 }
 
@@ -172,10 +172,10 @@ main {
 .title-h3 {
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-EN, Montserrat, sans-serif);
-  font-size: var(--size-Heading-3, 1.75rem);
+  font-size: var(--size-Heading-3);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-L, 2.5rem);
+  line-height: var(--line-height-L);
   letter-spacing: 0.0875rem;
 }
 
@@ -183,10 +183,10 @@ main {
   color: var(--secondary-1100, #000);
   text-align: right;
   font-family: var(--family-Font-EN, Montserrat, sans-serif);
-  font-size: var(--size-M, 1rem);
+  font-size: var(--size-M);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-M, 2rem);
+  line-height: var(--line-height-M);
 }
 /* =====================
    Japanese headings
@@ -194,30 +194,30 @@ main {
 .jp-h1 {
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-XXL, 1.5rem);
+  font-size: var(--size-XXL);
   font-style: normal;
   font-weight: 400;
-  line-height: var(--line-height-XXL, 4.25rem);
+  line-height: var(--line-height-XXL);
   margin: 0;
 }
 
 .jp-h2 {
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-L, 1.125rem);
+  font-size: var(--size-L);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-L, 2.5rem);
+  line-height: var(--line-height-L);
   margin: 0;
 }
 
 .jp-h3 {
   color: var(--secondary-1100, #000);
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-S, 0.875rem);
+  font-size: var(--size-S);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-S, 1.625rem);
+  line-height: var(--line-height-S);
   letter-spacing: 0.0175rem;
 }
 
@@ -225,10 +225,10 @@ main {
   color: var(--secondary-1100, #000);
   text-align: center;
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-XL, 1.375rem);
+  font-size: var(--size-XL);
   font-style: normal;
   font-weight: 500;
-  line-height: var(--line-height-XL, 3.25rem);
+  line-height: var(--line-height-XL);
   letter-spacing: 0.06875rem;
 }
 
@@ -239,30 +239,30 @@ main {
   color: var(--secondary-1000, #2b2b2b);
   text-align: center;
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-L, 1.125rem);
+  font-size: var(--size-L);
   font-style: normal;
   font-weight: 700;
-  line-height: var(--line-height-L, 2.5rem);
+  line-height: var(--line-height-L);
   letter-spacing: 0.05625rem;
 }
 
 .body-medium {
   color: var(--secondary-1000, #2b2b2b);
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-S, 0.875rem);
+  font-size: var(--size-M);
   font-style: normal;
   font-weight: 400;
-  line-height: var(--line-height-S, 1.625rem);
+  line-height: var(--line-height-M);
   letter-spacing: 0.0175rem;
 }
 
 .body-small {
   color: var(--secondary-1000, #2b2b2b);
   font-family: var(--family-Font-JP, "Noto Sans JP", sans-serif);
-  font-size: var(--size-XS, 0.75rem);
+  font-size: var(--size-S);
   font-style: normal;
   font-weight: 400;
-  line-height: var(--line-height-XS, 1.375rem);
+  line-height: var(--line-height-S);
   letter-spacing: 0.015rem;
 }
 
