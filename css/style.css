@@ -82,9 +82,8 @@ p {
 
 header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
+  padding: 10px 5%;
   background-color: rgba(255, 255, 255, 0.5);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   position: fixed;
@@ -94,7 +93,14 @@ header {
   z-index: 1000;
   transition: transform 0.3s ease;
 }
-
+header::after {
+  content: "";
+  width: 10.625rem; /* ロゴの .logo と同じ幅に設定 */
+  display: block;
+}
+nav {
+  margin: 0 auto;
+}
 nav ul {
   list-style: none;
   display: flex;
@@ -526,8 +532,10 @@ h2 {
 .order-steps {
   display: flex;
   gap: 40px;
-  margin: 40px auto 0;
+  margin: var(--spacing-xl) auto;
   max-width: 940px;
+  align-items: center;
+  position: relative;
 }
 
 .step-card {
@@ -545,6 +553,44 @@ h2 {
   align-items: center;
   position: relative;
   box-shadow: 0 5px 4px 3px rgba(0, 0, 0, 0.12);
+  height: 13rem;
+}
+/* 1つ目と2つ目のカードの後に矢印を追加 */
+.step-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -2.5rem; /* カードとカードの中間に配置 */
+  top: 55%;
+  transform: translateY(-50%);
+
+  /* 三角形の作成 */
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 18px 0 18px 18px; /* 上 下 左（左の厚みが矢印の長さ） */
+  border-color: transparent transparent transparent var(--primary-400);
+  border-radius: var(--radius-sm);
+  z-index: 10;
+}
+
+/* --- レスポンシブ対応（スマホ表示） --- */
+@media (max-width: 768px) {
+  .order-steps {
+    flex-direction: column;
+    gap: 60px; /* 矢印が入るスペースを確保 */
+  }
+
+  .step-card:not(:last-child)::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -40px; /* カードの下に配置 */
+    transform: translateX(-50%);
+
+    /* 下向きの三角形に変更 */
+    border-width: 15px 10px 0 10px; /* 上 左 下 右 */
+    border-color: var(--primary-400) transparent transparent transparent;
+  }
 }
 
 .order-steps .step-card:first-child {
@@ -570,7 +616,6 @@ h2 {
 }
 
 .step-card p {
-  font-weight: 700;
   margin-bottom: 0;
 }
 .step-card p:first-of-type::before {
@@ -783,7 +828,7 @@ h2 {
 /* --- Footer --- */
 footer {
   text-align: center;
-  padding: 40px;
+  padding: var(--spacing-lg) 0 1rem;
   font-size: var(--size-XS);
   color: #999;
   border-top: 1px solid #eee;
