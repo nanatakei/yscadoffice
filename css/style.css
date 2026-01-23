@@ -92,7 +92,7 @@ header {
   right: 0;
   z-index: 1000;
   transition: transform 0.3s ease;
-  height: 80px; /* 高さを固定して安定させる */
+  height: 60px; /* 高さを固定して安定させる */
 }
 header::after {
   content: "";
