@@ -13,25 +13,30 @@
     />
   </head>
   <body>
-    <header>
-      <div class="logo">
-        <img src="images/logo.png" alt="Y's cad office ロゴ" />
-      </div>
-      <nav class="body-small">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#service">Service</a></li>
-          <li><a href="#works">Works</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+  <header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Y's cad office ロゴ" />
+  </div>
+  <button class="menu-trigger" id="menu-trigger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav class="body-small" id="nav-menu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  </header>
     <main>
       <section id="about" class="hero">
         <div class="hero-content">
           <div class="title-group">
             <h1 class="title-h1">Pattern Output Service</h1>
-            <p class="jp-h1">アパレルCADパターンのプロッター出力代行</p>
+            <p class="jp-h1">アパレルCADパターンの<br class="pcno">プロッター出力代行</p>
           </div>
           <p class="body-medium hero-text">
             当社はアパレルCADを使用したパターンメーキングと出力を
@@ -56,7 +61,8 @@
         <h2 class="title-h2 taC">Service</h2>
 
         <div class="content-wrap price-block">
-          <table class="price-table">
+          <div class="table-scroll-container">
+            <table class="price-table">
             <thead>
               <tr class="body-small taC">
                 <th><span>出力サービス</span></th>
@@ -67,16 +73,17 @@
             <tbody class="body-medium">
               <tr>
                 <td>カット有り</td>
-                <td>1パーツ / 300円<small>（税抜き）</small></td>
-                <td>元払い（ゆうパック/ヤマト）</td>
+                <td>1パーツ /<br class="pcno"> 300円<small>（税抜き）</small></td>
+                <td>元払い<br class="pcno">（ゆうパック/ヤマト）</td>
               </tr>
               <tr>
                 <td>カット無し</td>
-                <td>1パーツ / 200円<small>（税抜き）</small></td>
-                <td>元払い（ゆうパック/ヤマト）</td>
+                <td>1パーツ /<br class="pcno"> 200円<small>（税抜き）</small></td>
+                <td>元払い<br class="pcno">（ゆうパック/ヤマト）</td>
               </tr>
             </tbody>
           </table>
+          </div>
           <div class="price-note body-small">
             ※最低料金：1型/4パーツ未満 1,500円<br />
             ※プロッター紙巾内に入らない大型パーツは増えたパーツにつき200円上がります。
@@ -89,7 +96,7 @@
               <h3 class="title-h3">CAD</h3>
               <p class="jp-h2">プロッター・互換性について</p>
             </div>
-            <div class="content-wrap">
+            <div class="content-inner">
               <div class="text-wrap">
                 <p>
                   当サービスは東レACSのアパレルCAD、PATTERN MAGIC®、PATTERN
@@ -216,11 +223,13 @@
       <section id="contact" class="">
         <h2 class="title-h2 taC">Contact</h2>
         <p class="body-medium">
-          各種サービスに関するお問い合わせやご質問がございましたら、<br />
-          以下よりメールまたはお電話にてお気軽にお問い合わせ下さい。<br />
-          メールでお問い合わせの際は、<br />
+          各種サービスに関するお問い合わせやご質問が<br class="pcno">ございましたら、<br class="spno" />
+          以下よりメールまたはお電話にて<br class="pcno">お気軽にお問い合わせ下さい。<br />
+          メールでお問い合わせの際は、<br class="pcno">
           <strong>【会社名・お名前・メールアドレス・電話番号】</strong
-          >を必ずご記入ください。<br />
+          >を<br class="" />フォームに沿って必ずご記入ください。
+          </p>
+          <p class="body-medium">
           営業時間（平日・土日）9:00 - 19:00
         </p>
         <div class="contact-btns">
@@ -228,20 +237,20 @@
             href="https://forms.gle/k1BLQsXDU85NezGi8"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-mail"
+            class="btn btn-mail body-big"
             >メールで問合せ</a
           >
           <a
             href="javascript:void(0);"
-            class="btn btn-tel js-tel-link"
+            class="btn btn-tel js-tel-link body-big"
             data-tel="08056463335"
             >電話で問合せ</a
           >
         </div>
       </section>
 
-      <footer>© 2026 Y's CAD office. All Rights Reserved.</footer>
+      <footer>&copy; 2026 Y's CAD オフィス. All Rights Reserved.</footer>
     </main>
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>

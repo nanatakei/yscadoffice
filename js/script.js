@@ -1,32 +1,50 @@
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("日本語のウェブサイトが読み込まれました！");
-
-  // Header hide/show on scroll
-  let lastScrollTop = 0;
+  // 1. 要素の取得
+  const menuTrigger = document.getElementById("menu-trigger");
+  const navMenu = document.getElementById("nav-menu");
+  const navLinks = document.querySelectorAll("#nav-menu a");
   const header = document.querySelector("header");
+  const grid = document.querySelector(".works-grid");
 
+  // 2. ハンバーガーメニューの開閉
+  if (menuTrigger && navMenu) {
+    menuTrigger.addEventListener("click", function () {
+      this.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // リンクをクリックしたらメニューを閉じる
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function () {
+        menuTrigger.classList.remove("active");
+        navMenu.classList.remove("active");
+      });
+    });
+  }
+
+  // 3. スクロール時のヘッダー表示制御
+  let lastScrollTop = 0;
   window.addEventListener(
     "scroll",
     function () {
       let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-      if (scrollTop > lastScrollTop) {
-        // Scroll down
+      // メニューが開いているときはヘッダーを隠さない
+      if (navMenu && navMenu.classList.contains("active")) return;
+
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
         header.style.transform = "translateY(-100%)";
       } else {
-        // Scroll up
         header.style.transform = "translateY(0)";
       }
-
-      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // For Mobile or negative scrolling
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
     },
     false,
   );
-});
 
-// script.js の最後に追加
-const grid = document.querySelector(".works-grid");
-if (grid) {
-  const items = grid.innerHTML;
-  grid.innerHTML = items + items; // 中身を倍にする
-}
+  // 4. 無限ループ画像の設定
+  if (grid) {
+    const items = grid.innerHTML;
+    grid.innerHTML = items + items;
+  }
+});

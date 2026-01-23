@@ -84,7 +84,7 @@ header {
   display: flex;
   align-items: center;
   padding: 10px 5%;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.8);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   position: fixed;
   top: 0;
@@ -92,6 +92,7 @@ header {
   right: 0;
   z-index: 1000;
   transition: transform 0.3s ease;
+  height: 80px; /* 高さを固定して安定させる */
 }
 header::after {
   content: "";
@@ -177,6 +178,7 @@ main {
   font-weight: 700;
   line-height: var(--line-height-L);
   letter-spacing: 0.0875rem;
+  margin: 0;
 }
 
 .body-right {
@@ -197,7 +199,7 @@ main {
   font-size: var(--size-XXL);
   font-style: normal;
   font-weight: 400;
-  line-height: var(--line-height-XXL);
+  line-height: var(--line-height-XL);
   margin: 0;
 }
 
@@ -266,6 +268,12 @@ main {
   letter-spacing: 0.015rem;
 }
 
+.pcno {
+  display: none;
+}
+.spno {
+  display: block;
+}
 /* =====================
    Image styles
    ===================== */
@@ -354,7 +362,7 @@ img {
   padding: var(--spacing-xxxxl) 0 0;
 }
 #service .content-wrap:last-child {
-  padding: 0 0 var(--spacing-lg);
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
 }
 h2 {
   margin: 0 auto var(--spacing-xxxxl);
@@ -504,7 +512,7 @@ h2 {
   border-radius: 10px;
 }
 
-.cad-block .content-wrap {
+.cad-block .content-inner {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -765,16 +773,15 @@ h2 {
 .btn {
   text-decoration: none;
   padding: 0.8rem 2rem;
-  border-radius: 40px;
+  border-radius: var(--radius-xxl);
   color: var(--tertiary-50);
   font-family: var(--family-Font-JP);
   font-weight: 700;
   transition: opacity 0.3s;
-  width: 8.5rem;
-
+  width: 10rem;
   background-color: var(--primary-600);
   position: relative; /* 基準にする */
-  padding-left: 3.5rem; /* アイコンが入るスペースを左側に空ける */
+  padding-left: 4rem; /* アイコンが入るスペースを左側に空ける */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -794,14 +801,14 @@ h2 {
 .btn::before {
   content: "";
   position: absolute;
-  left: 2.5rem; /* 左端からの位置 */
+  left: 2.8rem; /* 左端からの位置 */
   top: 50%; /* 上から50%の位置 */
   transform: translateY(
     -50%
   ); /* 自身の高さの半分だけ戻す（これで完璧に中央） */
   display: inline-block;
-  width: 1.25rem; /* アイコンのサイズ (約20px) */
-  height: 1.25rem;
+  width: 1.4rem; /* アイコンのサイズ (約20px) */
+  height: 1.4rem;
   /* background-image: url("../images/mail.svg"); */
   background-repeat: no-repeat;
   background-position: center;
@@ -818,7 +825,7 @@ h2 {
 }
 .btn-tel::before {
   background-image: url("../images/phone.svg");
-  left: 2.8rem; /* 左端からの位置 */
+  left: 3.3rem; /* 左端からの位置 */
 }
 
 .btn:hover {
@@ -834,13 +841,164 @@ footer {
   border-top: 1px solid #eee;
 }
 
+.fwBold {
+  font-weight: 700;
+}
 /* =============================================
-   Responsive
+   Responsive (Mobile)
    ============================================= */
 @media (max-width: 768px) {
+  .spno {
+    display: none;
+  }
+  .pcno {
+    display: block;
+  }
+  body {
+    padding-top: 50px; /* ヘッダーの高さ分 */
+  }
+  .title-group {
+    display: block;
+  }
+  h2 {
+    margin: 0 auto var(--spacing-xl);
+  }
+  /* --- Header & Hamburger --- */
+  header {
+    justify-content: space-between;
+    padding: 10px 5%;
+    height: 60px;
+  }
+
+  header::after {
+    display: none;
+  } /* デスクトップ用の中央寄せ補正を消す */
+
+  .logo {
+    width: 140px; /* モバイル用に少し小さく */
+    z-index: 1100;
+  }
+
+  /* ハンバーガーボタンのスタイル */
+  .menu-trigger {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    display: flex !important;
+    z-index: 1100 !important;
+    flex-direction: column;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .menu-trigger span {
+    display: block;
+    width: 28px; /* 線の長さ */
+    height: 2px; /* 線の太さ */
+    background-color: var(--secondary-1100);
+    position: absolute;
+    left: 8px; /* (44px - 28px) / 2 = 8px で中央配置 */
+    transition: all 0.3s ease-in-out;
+    border-radius: 2px; /* 角を少し丸めると柔らかい印象に */
+  }
+
+  /* 三本線の初期配置（上下対称に） */
+  .menu-trigger span:nth-child(1) {
+    top: 14px;
+  } /* 上 */
+  .menu-trigger span:nth-child(2) {
+    top: 21px;
+  } /* 中 */
+  .menu-trigger span:nth-child(3) {
+    top: 28px;
+  } /* 下 */
+
+  /* アクティブ時（×印に変形） */
+  /* 真ん中の線を消し、上下を45度回転させて中央で交差させる */
+  .menu-trigger.active span:nth-child(1) {
+    top: 21px; /* 中央に寄せる */
+    transform: rotate(45deg);
+  }
+  .menu-trigger.active span:nth-child(2) {
+    opacity: 0; /* 透明にする */
+    transform: translateX(-10px); /* 左に逃がすアニメーション */
+  }
+  .menu-trigger.active span:nth-child(3) {
+    top: 21px; /* 中央に寄せる */
+    transform: rotate(-45deg);
+  }
+
+  /* ナビゲーションメニュー（全画面） */
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%; /* 初期状態は画面外 */
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    transition: all 0.5s;
+    margin: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  nav.active {
+    right: 0;
+  }
+
+  nav a {
+    font-size: var(--size-XL);
+  }
+
+  /* ナビゲーションの強制上書き */
+  nav#nav-menu {
+    position: fixed !important; /* 強制適用 */
+    top: 0 !important;
+    right: -100% !important; /* 初期状態は隠す */
+    width: 100% !important;
+    height: 100vh !important;
+    background: #fff !important; /* 透明度があると中身が透けるので一旦白に */
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000 !important;
+    transition: right 0.4s ease-in-out !important;
+  }
+
+  /* アクティブ時 */
+  nav#nav-menu.active {
+    right: 0 !important;
+  }
+
+  nav#nav-menu ul {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  nav#nav-menu a {
+    font-size: var(--size-XXL);
+  }
+
+  /* ハンバーガーボタンの再調整 */
+  nav ul {
+    text-align: center;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 250%;
+  }
+  /* --- Hero Section --- */
   .hero {
     flex-direction: column;
-    text-align: center;
   }
   .hero-img {
     justify-content: center;
@@ -850,6 +1008,38 @@ footer {
     height: auto;
   }
 
+  .hero {
+    flex-direction: column;
+    padding: var(--spacing-xxl) 1rem;
+    height: auto;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 0;
+    /* margin-bottom: 40px; */
+  }
+
+  .hero-img {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 350px;
+  }
+
+  .hero-img img:first-child {
+    width: 12rem;
+    height: 12rem;
+  }
+  .hero-img img:nth-child(2) {
+    width: 16rem;
+    height: 16rem;
+  }
+  .hero-img::after {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  /* --- Service & Table --- */
   .cad-box,
   .order-steps {
     flex-direction: column;
@@ -861,4 +1051,106 @@ footer {
     flex-direction: column;
     align-items: center;
   }
+
+  .content-wrap.price-block {
+    overflow-x: visible;
+    padding: 0 var(--spacing-lg) var(--spacing-xxxxl);
+  }
+
+  /* テーブルだけを横スクロールさせる設定 */
+  .table-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    margin-bottom: 20px; /* 注釈との間隔 */
+  }
+  /* Chrome, Safari用 */
+  .table-scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+  .price-table {
+    width: 500px; /* スクロールを発生させるための固定幅 */
+    margin: 0; /* 余計なマージンをリセット */
+  }
+
+  /* 注釈：これは画面幅（100%）に収まり、スクロールしません */
+  .price-note {
+    width: 100%;
+    white-space: normal; /* 折り返しを許可 */
+    margin-top: 10px;
+  }
+
+  /* --- CAD Block --- */
+  .cad-block {
+    padding: 0 var(--spacing-lg) var(--spacing-xxxxl);
+    margin: 0;
+  }
+  .cad-block .content-inner {
+    flex-direction: column;
+  }
+
+  .cad-block .card-wrap {
+    padding: 20px;
+  }
+
+  /* --- Steps --- */
+  .order-steps {
+    gap: var(--spacing-xxl);
+    margin: var(--spacing-xl) 2rem;
+  }
+
+  .step-card {
+    width: 100%;
+    height: auto;
+    padding: 20px 20px 60px;
+  }
+
+  .step-card:not(:last-child)::after {
+    top: auto;
+    bottom: -6.5rem;
+    transform: translateX(-50%);
+    border-width: 25px 30px 0 30px;
+    border-color: var(--primary-400) transparent transparent transparent;
+  }
+
+  /* --- Works --- */
+  #works .content-wrap {
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxxxl);
+  }
+  /* --- Contact --- */
+  .contact-btns {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
+  .btn {
+    width: 100%;
+    max-width: 300px;
+    padding-left: 3rem;
+  }
+  .btn::before {
+    width: 2rem;
+    height: 2rem;
+    left: 5.5rem;
+  }
+}
+
+/* --- PC版のみ適用 (769px以上) --- */
+@media (min-width: 769px) {
+  header::after {
+    content: "";
+    width: 10.625rem;
+    display: block;
+  }
+  nav {
+    margin: 0 auto;
+  }
+  .menu-trigger {
+    display: none; /* PCではハンバーガーを隠す */
+  }
+}
+
+/* --- モバイル版 (768px以下) --- */
+@media (max-width: 768px) {
 }
