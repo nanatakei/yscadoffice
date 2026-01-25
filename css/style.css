@@ -842,7 +842,8 @@ footer {
   padding: var(--spacing-lg) 0 1rem;
   font-size: var(--size-XS);
   color: #999;
-  border-top: 1px solid #eee;
+  /* border-top: 1px solid #eee; */
+  font-family: var(--family-Font-JP);
 }
 
 .fwBold {
